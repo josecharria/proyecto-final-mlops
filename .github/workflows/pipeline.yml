@@ -1,0 +1,39 @@
+
+name: Pipeline MLOps Iris
+
+on:
+  push:
+    branches:
+      - dev
+      - prod
+
+  workflow_dispatch:
+
+jobs:
+  test:
+    name: Descargar archivos y ejecutar pruebas
+    runs-on: ubuntu-latest
+
+    steps:
+      - name: Descargar codigo del repositorio
+        uses: actions/checkout@v4
+
+      - name: Configurar Python
+        uses: actions/setup-python@v5
+        with:
+          python-version: "3.11"
+
+      - name: Instalar dependencias
+        run: |
+          python -m pip install --upgrade pip
+          pip install -r requirements.txt
+
+      - name: Descargar modelo y datos desde Azure
+        env:
+          AZURE_STORAGE_CONNECTION_STRING: ${{ secrets.AZURE_STORAGE_CONNECTION_STRING }}
+        run: |
+          python scripts/download_assets.py
+
+      - name: Ejecutar pruebas unitarias
+        run: |
+          python -m pytest tests/ -v -s
