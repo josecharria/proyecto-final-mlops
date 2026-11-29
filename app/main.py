@@ -149,7 +149,7 @@ def home():
     <body>
         <div class="container">
 
-            <h1>Clasificador de flores Iri</h1>
+            <h1>Clasificador de flores Iris CD/CI</h1>
 
             <p class="description">
                 Ingresa las medidas de la flor para identificar su especie
