@@ -1,0 +1,20 @@
+# Entorno virtual
+venv/
+.venv/
+
+# Archivos temporales de Python
+__pycache__/
+*.py[cod]
+.pytest_cache/
+
+# Credenciales y variables de entorno
+.env
+.env.*
+
+# Modelo y datos almacenados en Azure
+modelos/
+datos/
+
+# Archivos del sistema
+.DS_Store
+Thumbs.db

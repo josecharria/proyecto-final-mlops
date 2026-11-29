@@ -1,0 +1,8 @@
+fastapi
+uvicorn[standard]
+onnxruntime
+numpy
+pandas
+scikit-learn
+azure-storage-blob
+pytest
